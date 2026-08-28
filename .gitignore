@@ -1,0 +1,17 @@
+# Java / Maven
+backend/target/
+database/data/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Local configuration
+.env
+application-local.properties
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main id="auth-view" class="auth-layout">
+        <section class="auth-intro">
+            <p class="eyebrow">STUDENT STUDY PLANNER</p>
+            <h1>Make room for the work that matters.</h1>
+            <p class="intro-copy">A calm command center for subjects, study sessions, deadlines, and exam preparation.</p>
+            <div class="intro-rule"></div>
+            <p class="date-note" id="auth-date"></p>
+        </section>
+        <section class="auth-panel">
+            <div class="auth-tabs" role="tablist">
+                <button class="tab-button active" data-auth-mode="login">Log in</button>
+                <button class="tab-button" data-auth-mode="register">Create account</button>
+            </div>
+            <form id="auth-form">
+                <h2 id="auth-title">Welcome back</h2>
+                <p class="form-note" id="auth-subtitle">Pick up where you left off.</p>
+                <label class="register-only hidden" for="name">Name</label>
+                <input class="register-only hidden" id="name" name="name" type="text" maxlength="100" placeholder="Your name">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+                <button class="primary-button" type="submit" id="auth-submit">Log in</button>
+                <p class="form-error" id="auth-error" role="alert"></p>
+            </form>
+        </section>
+    </main>
+
+    <main id="app-view" class="app-layout hidden">
+        <aside class="sidebar">
+            <div class="brand-mark"><span>SS</span> Study planner</div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <button class="nav-item active" data-section="dashboard">Dashboard</button>
+                <button class="nav-item" data-section="subjects">My subjects</button>
+                <button class="nav-item" data-section="planner">Study planner</button>
+                <button class="nav-item" data-section="tasks">Tasks</button>
+                <button class="nav-item" data-section="assignments">Assignments</button>
+                <button class="nav-item" data-section="exams">Exams</button>
+                <button class="nav-item" data-section="calendar">Calendar</button>
+                <button class="nav-item" data-section="progress">Progress</button>
+            </nav>
+            <button class="logout-button" id="logout-button">Log out</button>
+        </aside>
+        <section class="content-area">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1 id="page-title">Good morning</h1>
+                </div>
+                <div class="topbar-date" id="today-label"></div>
+            </header>
+            <div id="app-message" class="app-message" role="status"></div>
+            <section id="dashboard-section" class="page-section">
+                <div class="metric-grid">
+                    <article class="metric-card accent-card"><span>Subjects</span><strong id="metric-subjects">0</strong><small>in your study plan</small></article>
+                    <article class="metric-card"><span>Today's tasks</span><strong id="metric-tasks">0</strong><small id="metric-task-detail">0 completed</small></article>
+                    <article class="metric-card"><span>Study hours</span><strong id="metric-hours">0.00</strong><small>this week</small></article>
+                    <article class="metric-card"><span>Completion</span><strong id="metric-completion">0%</strong><small>of all tasks</small></article>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="panel task-panel">
+                        <div class="panel-heading"><div><p class="eyebrow">TODAY</p><h2>Study pulse</h2></div><span class="status-dot"></span></div>
+                        <div class="progress-track"><span id="progress-bar"></span></div>
+                        <div class="progress-caption"><span>Overall study progress</span><strong id="overall-progress">0%</strong></div>
+                        <div class="stat-row"><span>Planned hours</span><strong id="planned-hours">0.00</strong></div>
+                        <div class="stat-row"><span>Completed hours</span><strong id="completed-hours">0.00</strong></div>
+                        <div class="stat-row"><span>Overdue tasks</span><strong id="overdue-tasks">0</strong></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading"><div><p class="eyebrow">NEXT UP</p><h2>Assignments</h2></div><button class="text-button" data-section="assignments">View all</button></div>
+                        <div id="assignment-list" class="item-list"><p class="empty-state">No upcoming assignments.</p></div>
+                    </article>
+                    <article class="panel">
+                        <div class="panel-heading"><div><p class="eyebrow">ON THE HORIZON</p><h2>Exams</h2></div><button class="text-button" data-section="exams">View all</button></div>
+                        <div id="exam-list" class="item-list"><p class="empty-state">No upcoming exams.</p></div>
+                    </article>
+                </div>
+            </section>
+            <section id="subjects-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">SUBJECTS</p><h2>My subjects</h2></div><button class="primary-button compact-button" id="show-subject-form">Add subject</button></div>
+                <form id="subject-form" class="inline-form hidden">
+                    <input name="name" placeholder="Subject name" maxlength="100" required>
+                    <input name="code" placeholder="Code" maxlength="30">
+                    <input name="teacherName" placeholder="Teacher" maxlength="100">
+                    <input name="plannedHours" type="number" min="0" step="0.25" placeholder="Planned hours">
+                    <button class="primary-button compact-button" type="submit">Save subject</button>
+                </form>
+                <div id="subjects-list" class="subject-grid"><p class="empty-state">No subjects yet.</p></div>
+            </section>
+            <section id="planner-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">PLANNER</p><h2>Study planner</h2></div><input class="date-picker" id="planner-date" type="date"></div>
+                <div id="planner-list" class="schedule-list"><p class="empty-state">No study tasks for this day.</p></div>
+            </section>
+            <section id="tasks-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">TASKS</p><h2>Study tasks</h2></div><button class="primary-button compact-button" id="show-task-form">Add task</button></div>
+                <form id="task-form" class="inline-form hidden"><input name="title" placeholder="Task title" required><select name="subjectId" id="task-subject" required></select><input name="taskDate" type="date" required><input name="startTime" type="time" required><input name="endTime" type="time" required><input name="durationHours" type="number" min=".01" step=".25" placeholder="Hours" required><button class="primary-button compact-button" type="submit">Save task</button></form>
+                <div id="tasks-list" class="item-list"><p class="empty-state">No tasks yet.</p></div>
+            </section>
+            <section id="assignments-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">ASSIGNMENTS</p><h2>Assignments</h2></div><button class="primary-button compact-button" id="show-assignment-form">Add assignment</button></div>
+                <form id="assignment-form" class="inline-form hidden"><input name="title" placeholder="Assignment title" required><select name="subjectId" id="assignment-subject" required></select><input name="dueDate" type="date" required><button class="primary-button compact-button" type="submit">Save assignment</button></form>
+                <div id="assignments-list" class="item-list"><p class="empty-state">No assignments yet.</p></div>
+            </section>
+            <section id="exams-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">EXAMS</p><h2>Exams</h2></div><button class="primary-button compact-button" id="show-exam-form">Add exam</button></div>
+                <form id="exam-form" class="inline-form hidden"><input name="examName" placeholder="Exam name" required><select name="subjectId" id="exam-subject" required></select><input name="examDate" type="date" required><input name="examTime" type="time" required><input name="location" placeholder="Location"><button class="primary-button compact-button" type="submit">Save exam</button></form>
+                <div id="exams-list" class="item-list"><p class="empty-state">No exams yet.</p></div>
+            </section>
+            <section id="calendar-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">CALENDAR</p><h2>Calendar</h2></div><input class="date-picker" id="calendar-date" type="month"></div>
+                <div id="calendar-list" class="item-list"><p class="empty-state">No calendar events.</p></div>
+            </section>
+            <section id="progress-section" class="page-section hidden">
+                <div class="section-heading"><div><p class="eyebrow">PROGRESS</p><h2>Progress</h2></div></div>
+                <div class="metric-grid"><article class="metric-card"><span>Planned hours</span><strong id="progress-planned">0</strong></article><article class="metric-card accent-card"><span>Completed hours</span><strong id="progress-completed">0</strong></article><article class="metric-card"><span>Overall progress</span><strong id="progress-percent">0%</strong></article></div>
+                <div id="progress-list" class="subject-grid progress-list"></div>
+            </section>
+            <section id="placeholder-section" class="page-section hidden">
+                <div class="empty-page"><p class="eyebrow" id="placeholder-eyebrow">MODULE</p><h2 id="placeholder-title">Coming into focus</h2><p>This module is connected to the backend foundation and will be expanded in the next implementation pass.</p></div>
+            </section>
+        </section>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>
